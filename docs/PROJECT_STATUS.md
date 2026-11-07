@@ -2,6 +2,15 @@
 
 Обновлено: 2026-11-04. Ветка `claude/trading-lab-master-prompt-y4oxbf`, последний коммит на момент записи: `050bfd2`.
 
+## Обновление 2026-11-07: курс из 8 ступеней (ALGO_VERSION 2.0.0)
+
+- Раздел «Обучение»: 8 ступеней (Свинги, Уровни, Лимитный вход, Стоп и тейк, SMC, Свечные модели, Фибоначчи, Эллиотт) + комбо «Уровень + лимитка + стоп/тейк», «SMC-вход», Trading Challenge с замками (вариант C, только UI).
+- Проверено оркестратором на `267f131`: lint, typecheck, unit core 727 / web 673, e2e на production-сборке 193 passed / 0 failed (15 skipped — скриншотные).
+- Выдача заданий новых модулей: 15/15 на каждый модуль × сложность × ТФ (1h, 4h) на реальном архиве.
+- Деплой Vercel production READY (`trading-lab-mu-sepia.vercel.app`), `/api/health` → algoVersion 2.0.0, `next` новых модулей → 200.
+- «Спросить ИИ» (MiniMax напрямую, `docs/AI.md`): код готов, выключен до `MINIMAX_API_KEY` (`/api/ai/status` → enabled:false).
+- Нужно от пользователя: выполнить `supabase/migrations/0005_curriculum.sql` в SQL Editor; позже — ключ MiniMax в Vercel env (Sensitive).
+
 ## Этапы
 
 | Этап | Статус | Итог |
